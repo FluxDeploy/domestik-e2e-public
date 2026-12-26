@@ -7,6 +7,9 @@ on:
   push:
     branches: ["**"]
   pull_request:
+  # Validation de la prod : le déploiement en prod ne part que d'un lancement
+  # manuel de ce workflow sur main (Actions > domestik > Run workflow).
+  workflow_dispatch:
 permissions:
   contents: write
   pull-requests: write
@@ -17,7 +20,7 @@ jobs:
     uses: domestik-io/domestik-ci/.github/workflows/simple.yml@v1
     with:
       stack: node
-      prod_approval: auto
+      prod_approval: manual
     secrets:
       DOMESTIK_REGISTRY_USER: ${{ secrets.DOMESTIK_REGISTRY_USER }}
       DOMESTIK_REGISTRY_PASSWORD: ${{ secrets.DOMESTIK_REGISTRY_PASSWORD }}
