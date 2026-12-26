@@ -34,3 +34,5 @@ curl -f http://localhost:8080/healthz
 
 The CI file (`.github/workflows` or `.gitlab-ci.yml`) is added by Domestik when your repository is
 created; do not write one yourself.
+
+DOM-68
